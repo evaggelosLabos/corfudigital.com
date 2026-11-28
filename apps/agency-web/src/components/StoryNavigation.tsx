@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 export function StoryNavigation({ isEl }: { isEl: boolean }) {
   const progress=useRef<HTMLDivElement>(null);
   const [active,setActive]=useState("intro");
-  const chapters=[{id:"intro",en:"INTRO",el:"ΑΡΧΗ"},{id:"district",en:"THE DISTRICT",el:"Η ΓΕΙΤΟΝΙΑ"},{id:"services",en:"THE STUDIO",el:"ΤΟ STUDIO"},{id:"about",en:"THE PERSON",el:"Ο ΑΝΘΡΩΠΟΣ"},{id:"project",en:"YOUR PROJECT",el:"ΤΟ ΕΡΓΟ ΣΑΣ"},{id:"contact",en:"CONTACT",el:"ΕΠΙΚΟΙΝΩΝΙΑ"}];
+  const chapters=[{id:"intro",en:"INTRO",el:"ΑΡΧΗ"},{id:"district",en:"WHO WE SERVE",el:"ΓΙΑ ΠΟΙΟΥΣ"},{id:"services",en:"WHAT WE BUILD",el:"ΥΠΗΡΕΣΙΕΣ"},{id:"about",en:"WHY US",el:"ΓΙΑΤΙ ΕΜΕΙΣ"},{id:"project",en:"YOUR PROJECT",el:"ΤΟ ΕΡΓΟ ΣΑΣ"},{id:"contact",en:"CONTACT",el:"ΕΠΙΚΟΙΝΩΝΙΑ"}];
   useEffect(()=>{
     let frame=0;
     const update=()=>{frame=0; const doc=document.documentElement; const available=doc.scrollHeight-window.innerHeight; if(progress.current) progress.current.style.transform=`scaleX(${available>0?Math.max(0,Math.min(1,window.scrollY/available)):0})`;

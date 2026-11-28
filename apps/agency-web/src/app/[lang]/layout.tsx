@@ -3,6 +3,7 @@ import { Language } from "../../i18n/translations";
 import { LanguageProvider } from "../../context/LanguageContext";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "../../components/SiteFooter";
+import { CookieNotice } from "../../components/CookieNotice";
 
 // The root layout reads the language supplied for each request.
 export const dynamic = "force-dynamic";
@@ -25,6 +26,7 @@ export default async function LangLayout({
     <LanguageProvider initialLang={validLang}>
       {children}
       <SiteFooter />
+      <CookieNotice isEl={validLang === "el"} />
     </LanguageProvider>
   );
 }
