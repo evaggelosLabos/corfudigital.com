@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Send canonical and hreflang links in the initial HTML head.
+  htmlLimitedBots: /.*/,
   transpilePackages: ["@repo/ui", "@repo/booking-core", "@repo/types"],
   images: {
     remotePatterns: [
