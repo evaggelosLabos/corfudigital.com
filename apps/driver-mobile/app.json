@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Corfu Digital Driver",
+    "slug": "corfu-digital-driver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "gr.corfudigital.driver",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0E1B32"
+      }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Corfu Digital Driver to use your location while your shift is active.",
+          "locationAlwaysAndWhenInUsePermission": "Allow Corfu Digital Driver to share your vehicle location during your active shift, including when the screen is off.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}
