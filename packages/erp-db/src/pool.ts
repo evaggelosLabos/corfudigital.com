@@ -14,7 +14,7 @@ export function getErpPool(): Pool {
   if (!connectionString) throw new Error("ERP_DATABASE_URL is not configured.");
 
   const sslMode = process.env.ERP_DATABASE_SSL;
-  const ssl = sslMode === "false" && process.env.NODE_ENV !== "production"
+  const ssl = sslMode === "false"
     ? false
     : sslMode === "true" || process.env.NODE_ENV === "production"
       ? { rejectUnauthorized: true }
