@@ -2,6 +2,8 @@
 
 This is the product shell for Corfu Digital's multi-industry ERP. Start it with `npm --workspace=erp-web run dev`; it opens on port 3001.
 
+For production, start with `PORT=3020 NEXT_PUBLIC_BASE_PATH=/erp npm --workspace=erp-web run start` after building with the same base path.
+
 The app has a local demo mode and an optional tenant API mode. Without an authenticated session and configured database, transfer bookings, reservations, accommodation units and stays, customer profiles, supplier contacts, purchase orders and receipts, internal sales drafts, inventory items and movements, work orders, client appointments, waiter PDA orders, menu photos, waiter shifts, and the editable demo floor layout stay in this browser's local storage. Operations records are separated by sector. When the tenant API is configured, these workflows use the tenant-scoped database.
 
 ## Product direction
