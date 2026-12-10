@@ -4,7 +4,7 @@ Android companion app for sharing a driver's assigned vehicle position during an
 
 ## ERP connection
 
-The app's default ERP address is `https://erp.gtsystems.gr/goto`. Set `EXPO_PUBLIC_ERP_API_URL` at build time if the ERP is hosted at another origin or path. The branch must have the database configured and migration `0006_vehicle_tracking.sql` applied before pairing can work.
+The app's default ERP address is `https://corfudigital.com/erp`. Set `EXPO_PUBLIC_ERP_API_URL` at build time if the ERP is hosted at another origin or path. The branch must have the database configured and migration `0006_vehicle_tracking.sql` applied before pairing can work.
 
 In the ERP, open **Transfers & tours → Fleet & crew**, choose the driver and vehicle, and create a one-time pairing code. Enter the code in the app. Pairing tokens are stored in Android secure storage and expire after 90 days. Managers can revoke a paired device from the same Fleet & crew screen.
 

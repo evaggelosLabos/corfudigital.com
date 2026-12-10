@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ArrowLeft, Ban, Check, ChevronRight, ClipboardList, PackageCheck, Plus, Search, Truck, X } from "lucide-react";
@@ -37,7 +38,7 @@ export function BusinessProcurement({ onBack }: { onBack: () => void }) {
   const [draftLines, setDraftLines] = useState<DraftLine[]>([{ itemId: "", quantity: "1", unitCost: "" }]);
 
   const load = async () => {
-    const response = await fetch("/api/purchasing", { cache: "no-store" });
+    const response = await apiFetch("/api/purchasing", { cache: "no-store" });
     if (!response.ok) throw new Error("local demo mode");
     const result = await response.json() as Data;
     setData(result); setRemote(true);
@@ -46,7 +47,7 @@ export function BusinessProcurement({ onBack }: { onBack: () => void }) {
     let active = true;
     void (async () => {
       try {
-        const response = await fetch("/api/purchasing", { cache: "no-store" });
+        const response = await apiFetch("/api/purchasing", { cache: "no-store" });
         if (!response.ok) throw new Error("local demo mode");
         const result = await response.json() as Data;
         if (active) { setData(result); setRemote(true); }
@@ -66,7 +67,7 @@ export function BusinessProcurement({ onBack }: { onBack: () => void }) {
   const awaiting = data.orders.filter((order) => ["ordered", "partially_received"].includes(order.status)).reduce((sum, order) => sum + order.lines.reduce((inner, line) => inner + remaining(line) * Number(line.unit_cost), 0), 0);
   const announce = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 3500); };
   const refresh = async () => {
-    const response = await fetch("/api/purchasing", { cache: "no-store" });
+    const response = await apiFetch("/api/purchasing", { cache: "no-store" });
     const result = await response.json() as Data & { error?: string };
     if (!response.ok || !result.orders) throw new Error(result.error ?? "Purchasing records could not be refreshed.");
     setData(result);
@@ -80,7 +81,7 @@ export function BusinessProcurement({ onBack }: { onBack: () => void }) {
       const lines = draftLines.map((line) => ({ itemId: line.itemId, quantity: Number(line.quantity), unitCost: Number(line.unitCost) }));
       if (lines.some((line) => !line.itemId || line.quantity <= 0 || !Number.isFinite(line.unitCost) || line.unitCost < 0)) throw new Error("Choose an item and enter a valid quantity and unit cost on every line.");
       if (remote) {
-        const response = await fetch("/api/purchasing", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ supplierId, orderDate, expectedDate: expectedDate || null, notes: notes.trim() || null, lines }) });
+        const response = await apiFetch("/api/purchasing", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ supplierId, orderDate, expectedDate: expectedDate || null, notes: notes.trim() || null, lines }) });
         const result = await response.json() as { error?: string; orderNumber?: string };
         if (!response.ok) throw new Error(result.error ?? "Purchase order could not be saved.");
         await refresh(); announce((result.orderNumber ?? "Purchase order") + " saved as draft.");
@@ -107,7 +108,7 @@ export function BusinessProcurement({ onBack }: { onBack: () => void }) {
     setBusy(true);
     try {
       if (remote) {
-        const response = await fetch("/api/purchasing/" + order.id, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: next }) });
+        const response = await apiFetch("/api/purchasing/" + order.id, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: next }) });
         const result = await response.json() as { error?: string };
         if (!response.ok) throw new Error(result.error ?? "Purchase order could not be updated.");
         await refresh();
@@ -129,7 +130,7 @@ export function BusinessProcurement({ onBack }: { onBack: () => void }) {
       const lines = receiving.lines.map((line) => ({ lineId: line.id, quantity: Number(receiptQuantities[line.id] || 0) })).filter((line) => line.quantity > 0);
       if (!lines.length) throw new Error("Enter a positive received quantity on at least one line.");
       if (remote) {
-        const response = await fetch("/api/purchasing/" + receiving.id, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "receive", idempotencyKey: receiptKey, lines }) });
+        const response = await apiFetch("/api/purchasing/" + receiving.id, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "receive", idempotencyKey: receiptKey, lines }) });
         const result = await response.json() as { error?: string; status?: string };
         if (!response.ok) throw new Error(result.error ?? "Stock receipt could not be saved.");
         await refresh(); announce(result.status === "received" ? "Purchase order received. Stock ledger updated." : "Partial receipt saved. Stock ledger updated.");

@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Building2, Check, CircleHelp, Copy, Hotel, Link2, MessageCircle, Plus, Send, Sparkles, Users, X } from "lucide-react";
@@ -32,7 +33,7 @@ export function PartnerMessaging() {
 
   const loadPartners = useCallback(async () => {
     try {
-      const response = await fetch(apiPath("/api/partners"), { cache: "no-store" });
+      const response = await apiFetch(apiPath("/api/partners"), { cache: "no-store" });
       const data = await response.json() as { partners?: Partner[]; error?: string };
       if (!response.ok) throw new Error(data.error ?? "Δεν ήταν δυνατή η φόρτωση συνεργατών.");
       setPartners(data.partners ?? []); setError("");
@@ -43,7 +44,7 @@ export function PartnerMessaging() {
   const loadMessages = useCallback(async (id: string) => {
     if (!id) { setMessages([]); return; }
     try {
-      const response = await fetch(apiPath(`/api/partners/${id}/messages`), { cache: "no-store" });
+      const response = await apiFetch(apiPath(`/api/partners/${id}/messages`), { cache: "no-store" });
       const data = await response.json() as { messages?: Message[]; error?: string };
       if (!response.ok) throw new Error(data.error ?? "Τα μηνύματα δεν φορτώθηκαν.");
       setMessages(data.messages ?? []);
@@ -56,7 +57,7 @@ export function PartnerMessaging() {
   const createPartner = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setBusy(true); setError("");
     try {
-      const response = await fetch(apiPath("/api/partners"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ contactName, organizationName, partnerType, email: email || null, phone: phone || null }) });
+      const response = await apiFetch(apiPath("/api/partners"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ contactName, organizationName, partnerType, email: email || null, phone: phone || null }) });
       const data = await response.json() as { id?: string; portalUrl?: string; error?: string };
       if (!response.ok || !data.id || !data.portalUrl) throw new Error(data.error ?? "Η συνομιλία δεν δημιουργήθηκε.");
       setInviteUrl(data.portalUrl); setSelectedId(data.id); setContactName(""); setOrganizationName(""); setEmail(""); setPhone(""); setShowNew(false); await loadPartners();
@@ -67,7 +68,7 @@ export function PartnerMessaging() {
     event.preventDefault(); if (!selected || !draft.trim()) return;
     setBusy(true); setError("");
     try {
-      const response = await fetch(apiPath(`/api/partners/${selected.id}/messages`), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: draft.trim() }) });
+      const response = await apiFetch(apiPath(`/api/partners/${selected.id}/messages`), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: draft.trim() }) });
       const data = await response.json() as { error?: string };
       if (!response.ok) throw new Error(data.error ?? "Το μήνυμα δεν στάλθηκε.");
       setDraft(""); await Promise.all([loadMessages(selected.id), loadPartners()]);
@@ -79,7 +80,7 @@ export function PartnerMessaging() {
     if (rotateInvite && selected.is_active && !window.confirm("Ο προηγούμενος σύνδεσμος θα πάψει να λειτουργεί. Να δημιουργηθεί νέος;")) return;
     setBusy(true); setError("");
     try {
-      const response = await fetch(apiPath(`/api/partners/${selected.id}`), { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ isActive: rotateInvite ? true : !selected.is_active, rotateInvite }) });
+      const response = await apiFetch(apiPath(`/api/partners/${selected.id}`), { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ isActive: rotateInvite ? true : !selected.is_active, rotateInvite }) });
       const data = await response.json() as { portalUrl?: string; error?: string };
       if (!response.ok) throw new Error(data.error ?? "Η πρόσβαση δεν ενημερώθηκε.");
       if (data.portalUrl) setInviteUrl(data.portalUrl);

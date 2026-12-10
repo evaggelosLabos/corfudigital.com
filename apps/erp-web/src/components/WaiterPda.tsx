@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Check, ChefHat, CirclePlus, Clock3, Coffee, GripVertical, Minus, Plus, ReceiptText, Search, Send, ShoppingBag, Sparkles, Utensils, Wine, X } from "lucide-react";
@@ -87,17 +88,17 @@ export function WaiterPda({ onBack }: { onBack: () => void }) {
     };
     void (async () => {
       try {
-        const session = await fetch("/api/session", { cache: "no-store" });
+        const session = await apiFetch("/api/session", { cache: "no-store" });
         if (!session.ok) return loadLocal();
         const sessionData = await session.json();
         const [menuResponse, tablesResponse, ordersResponse] = await Promise.all([
-          fetch("/api/restaurant/menu", { cache: "no-store" }),
-          fetch("/api/restaurant/tables", { cache: "no-store" }),
-          fetch("/api/restaurant/orders", { cache: "no-store" }),
+          apiFetch("/api/restaurant/menu", { cache: "no-store" }),
+          apiFetch("/api/restaurant/tables", { cache: "no-store" }),
+          apiFetch("/api/restaurant/orders", { cache: "no-store" }),
         ]);
         if (![menuResponse, tablesResponse, ordersResponse].every((response) => response.ok)) return loadLocal();
         const [menuData, tableData, orderData] = await Promise.all([menuResponse.json(), tablesResponse.json(), ordersResponse.json()]);
-        const shiftsResponse = await fetch("/api/restaurant/shifts", { cache: "no-store" });
+        const shiftsResponse = await apiFetch("/api/restaurant/shifts", { cache: "no-store" });
         if (!shiftsResponse.ok) return loadLocal();
         const shiftData = await shiftsResponse.json();
         if (!active) return;
@@ -151,7 +152,7 @@ export function WaiterPda({ onBack }: { onBack: () => void }) {
   const saveLayout = async () => {
     try {
       if (remoteMode) {
-        const response = await fetch("/api/restaurant/tables", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ tableIds }) });
+        const response = await apiFetch("/api/restaurant/tables", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ tableIds }) });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error ?? "The floor layout could not be saved.");
       } else {
@@ -175,7 +176,7 @@ export function WaiterPda({ onBack }: { onBack: () => void }) {
     setDraggedTable(null);
   };
   const refreshRemoteOrders = async () => {
-    const response = await fetch("/api/restaurant/orders", { cache: "no-store" });
+    const response = await apiFetch("/api/restaurant/orders", { cache: "no-store" });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error ?? "Orders could not be refreshed.");
     setOrders(Object.fromEntries(data.orders.map((order: { id: string; tableId: string; guestCount: number; status: RestaurantOrderStatus; kitchenNote: string | null; lines: RestaurantOrderLine[]; openedAt: string }) => [order.tableId, {
@@ -189,7 +190,7 @@ export function WaiterPda({ onBack }: { onBack: () => void }) {
     const order = orders[selectedTable];
     if (!order) return;
     try {
-      const response = await fetch(`/api/restaurant/orders/${order.id}/items`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(details) });
+      const response = await apiFetch(`/api/restaurant/orders/${order.id}/items`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(details) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Order details could not be saved.");
       await refreshRemoteOrders();
@@ -206,8 +207,8 @@ export function WaiterPda({ onBack }: { onBack: () => void }) {
       try {
         const existingOrder = orders[selectedTable];
         const response = existingOrder
-          ? await fetch(`/api/restaurant/orders/${existingOrder.id}/items`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: [{ catalogItemId: item.id, quantity: 1 }] }) })
-          : await fetch("/api/restaurant/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tableId: selectedTable, guestCount: activeOrder.guestCount, kitchenNote: activeOrder.kitchenNote, shiftId: selectedShiftId || undefined, items: [{ catalogItemId: item.id, quantity: 1 }] }) });
+          ? await apiFetch(`/api/restaurant/orders/${existingOrder.id}/items`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: [{ catalogItemId: item.id, quantity: 1 }] }) })
+          : await apiFetch("/api/restaurant/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tableId: selectedTable, guestCount: activeOrder.guestCount, kitchenNote: activeOrder.kitchenNote, shiftId: selectedShiftId || undefined, items: [{ catalogItemId: item.id, quantity: 1 }] }) });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error ?? "The item could not be added.");
         await refreshRemoteOrders();
@@ -238,8 +239,8 @@ export function WaiterPda({ onBack }: { onBack: () => void }) {
       if (!order) return;
       try {
         const response = status === "sent_to_kitchen"
-          ? await fetch(`/api/restaurant/orders/${order.id}/send`, { method: "POST" })
-          : await fetch(`/api/restaurant/orders/${order.id}/status`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ status }) });
+          ? await apiFetch(`/api/restaurant/orders/${order.id}/send`, { method: "POST" })
+          : await apiFetch(`/api/restaurant/orders/${order.id}/status`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ status }) });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error ?? "The order could not be updated.");
         await refreshRemoteOrders();
@@ -263,7 +264,7 @@ export function WaiterPda({ onBack }: { onBack: () => void }) {
     const order = orders[selectedTable];
     if (!order) return;
     try {
-      const response = await fetch(`/api/restaurant/orders/${order.id}/payment`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ method, amount: subtotal }) });
+      const response = await apiFetch(`/api/restaurant/orders/${order.id}/payment`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ method, amount: subtotal }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Payment could not be recorded.");
       await refreshRemoteOrders();

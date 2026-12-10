@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { ArrowLeft, CarFront, Check, Clock3, Copy, ExternalLink, MapPin, Navigation, Plus, RefreshCw, ShieldCheck, Smartphone, X } from "lucide-react";
@@ -32,7 +33,7 @@ export function FleetTracking({ onBack }: { onBack: () => void }) {
 
   const reload = useCallback(async () => {
     try {
-      const [dr,lr] = await Promise.all([fetch("/api/fleet/devices",{cache:"no-store"}),fetch("/api/fleet/locations",{cache:"no-store"})]);
+      const [dr,lr] = await Promise.all([apiFetch("/api/fleet/devices",{cache:"no-store"}),apiFetch("/api/fleet/locations",{cache:"no-store"})]);
       const d = await dr.json() as ApiData & {error?:string};
       const l = await lr.json() as {vehicles?:Position[];error?:string;fetchedAt?:string};
       if (!dr.ok) throw new Error(d.error ?? "Δεν ήταν δυνατή η φόρτωση οδηγών και οχημάτων.");
@@ -46,7 +47,7 @@ export function FleetTracking({ onBack }: { onBack: () => void }) {
   const createPairing = async (event:FormEvent<HTMLFormElement>) => {
     event.preventDefault();setBusy(true);setError("");setPairing(null);
     try {
-      const response=await fetch("/api/fleet/devices",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({driverId,vehicleId})});
+      const response=await apiFetch("/api/fleet/devices",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({driverId,vehicleId})});
       const result=await response.json() as {pairingId?:string;code?:string;expiresAt?:string;error?:string};
       if(!response.ok||!result.code||!result.pairingId||!result.expiresAt)throw new Error(result.error??"Δεν δημιουργήθηκε κωδικός σύνδεσης.");
       setPairing({pairingId:result.pairingId,code:result.code,expiresAt:result.expiresAt});await reload();
@@ -55,7 +56,7 @@ export function FleetTracking({ onBack }: { onBack: () => void }) {
   const revoke = async (pairingId:string) => {
     if(!window.confirm("Να διακοπεί η πρόσβαση αυτής της συσκευής;"))return;
     setBusy(true);
-    try {const response=await fetch("/api/fleet/devices",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({pairingId})});const result=await response.json() as {error?:string};if(!response.ok)throw new Error(result.error??"Η πρόσβαση δεν διακόπηκε.");await reload();}
+    try {const response=await apiFetch("/api/fleet/devices",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({pairingId})});const result=await response.json() as {error?:string};if(!response.ok)throw new Error(result.error??"Η πρόσβαση δεν διακόπηκε.");await reload();}
     catch(e){setError(e instanceof Error?e.message:"Η πρόσβαση δεν διακόπηκε.");}finally{setBusy(false)}
   };
   const copyCode = async () => {if(!pairing)return;try{await navigator.clipboard.writeText(pairing.code);setCopied(true);window.setTimeout(()=>setCopied(false),1800)}catch{setError("Η αντιγραφή δεν είναι διαθέσιμη σε αυτόν τον browser.")}};

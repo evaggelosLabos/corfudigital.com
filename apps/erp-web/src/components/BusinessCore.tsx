@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ArrowLeft, Archive, Building2, Check, Package, Plus, Search, Users, X } from "lucide-react";
@@ -38,7 +39,7 @@ export function BusinessCore({ mode, onBack }: { mode: Mode; onBack: () => void 
     const localKey = mode === "customers" ? "corfu-digital-erp-customers-v1" : mode === "suppliers" ? "corfu-digital-erp-suppliers-v1" : "corfu-digital-erp-inventory-v1";
     void (async () => {
       try {
-        const response = await fetch(url, { cache: "no-store" });
+        const response = await apiFetch(url, { cache: "no-store" });
         if (!response.ok) throw new Error("local demo mode");
         const data = await response.json();
         if (!active) return;
@@ -70,7 +71,7 @@ export function BusinessCore({ mode, onBack }: { mode: Mode; onBack: () => void 
     else { setItems(next as StockItem[]); window.localStorage.setItem("corfu-digital-erp-inventory-v1", JSON.stringify(next)); }
   };
   const refresh = async () => {
-    const response = await fetch(mode === "customers" ? "/api/customers" : mode === "suppliers" ? "/api/suppliers" : "/api/inventory", { cache: "no-store" });
+    const response = await apiFetch(mode === "customers" ? "/api/customers" : mode === "suppliers" ? "/api/suppliers" : "/api/inventory", { cache: "no-store" });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error ?? "The records could not be refreshed.");
     if (mode === "customers") setCustomers(data.customers); else if (mode === "suppliers") setSuppliers(data.suppliers); else setItems(data.items);
@@ -80,7 +81,7 @@ export function BusinessCore({ mode, onBack }: { mode: Mode; onBack: () => void 
     try {
       const payload = { ...customerForm };
       if (remote) {
-        const response = await fetch(editingCustomer ? `/api/customers/${editingCustomer.id}` : "/api/customers", {
+        const response = await apiFetch(editingCustomer ? `/api/customers/${editingCustomer.id}` : "/api/customers", {
           method: editingCustomer ? "PATCH" : "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload),
         });
         const data = await response.json();
@@ -104,7 +105,7 @@ export function BusinessCore({ mode, onBack }: { mode: Mode; onBack: () => void 
   };
   const archiveCustomer = async (customer: Customer) => {
     if (remote) {
-      const response = await fetch(`/api/customers/${customer.id}`, { method: "DELETE" });
+      const response = await apiFetch(`/api/customers/${customer.id}`, { method: "DELETE" });
       const data = await response.json();
       if (!response.ok) { announce(data.error ?? "Customer could not be archived."); return; }
       await refresh();
@@ -116,7 +117,7 @@ export function BusinessCore({ mode, onBack }: { mode: Mode; onBack: () => void 
     try {
       const payload = { ...supplierForm };
       if (remote) {
-        const response = await fetch(editingSupplier ? `/api/suppliers/${editingSupplier.id}` : "/api/suppliers", { method: editingSupplier ? "PATCH" : "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+        const response = await apiFetch(editingSupplier ? `/api/suppliers/${editingSupplier.id}` : "/api/suppliers", { method: editingSupplier ? "PATCH" : "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error ?? "Supplier could not be saved.");
         await refresh();
@@ -134,7 +135,7 @@ export function BusinessCore({ mode, onBack }: { mode: Mode; onBack: () => void 
   };
   const archiveSupplier = async (supplier: Supplier) => {
     if (remote) {
-      const response = await fetch(`/api/suppliers/${supplier.id}`, { method: "DELETE" });
+      const response = await apiFetch(`/api/suppliers/${supplier.id}`, { method: "DELETE" });
       const data = await response.json();
       if (!response.ok) { announce(data.error ?? "Supplier could not be archived."); return; }
       await refresh();
@@ -146,7 +147,7 @@ export function BusinessCore({ mode, onBack }: { mode: Mode; onBack: () => void 
     const payload = { ...stockForm, unitPrice: Number(stockForm.unitPrice), openingQuantity: Number(stockForm.openingQuantity), unitCost: stockForm.unitCost ? Number(stockForm.unitCost) : null };
     try {
       if (remote) {
-        const response = await fetch("/api/inventory", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+        const response = await apiFetch("/api/inventory", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error ?? "Inventory item could not be created.");
         await refresh();
@@ -168,7 +169,7 @@ export function BusinessCore({ mode, onBack }: { mode: Mode; onBack: () => void 
     const defaultDirection = ["receipt", "transfer_in", "return"].includes(movementForm.movementType) ? 1 : ["sale", "waste", "transfer_out"].includes(movementForm.movementType) ? -1 : movementForm.direction === "increase" ? 1 : -1;
     try {
       if (remote) {
-        const response = await fetch(`/api/inventory/${movementItem.id}/movements`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+        const response = await apiFetch(`/api/inventory/${movementItem.id}/movements`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error ?? "Stock movement could not be recorded.");
         await refresh();

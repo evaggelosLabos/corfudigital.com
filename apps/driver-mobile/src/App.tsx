@@ -4,7 +4,7 @@ import * as Location from "expo-location";
 import * as SecureStore from "expo-secure-store";
 import { apiBaseKey, lastLocationKey, LOCATION_TASK, profileKey, tokenKey } from "./locationTask";
 
-const DEFAULT_API = process.env.EXPO_PUBLIC_ERP_API_URL ?? "https://erp.gtsystems.gr/goto";
+const DEFAULT_API = process.env.EXPO_PUBLIC_ERP_API_URL ?? "https://corfudigital.com/erp";
 type Profile = { driverName: string; vehicle: string };
 
 export default function App() {

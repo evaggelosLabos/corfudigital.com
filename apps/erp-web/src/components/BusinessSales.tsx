@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ArrowLeft, BadgeEuro, Check, FileText, Plus, Search, X, RefreshCw, ShieldCheck } from "lucide-react";
@@ -29,7 +30,7 @@ export function BusinessSales({ onBack }: { onBack: () => void }) {
     let active = true;
     void (async () => {
       try {
-        const response = await fetch("/api/sales-documents", { cache: "no-store" });
+        const response = await apiFetch("/api/sales-documents", { cache: "no-store" });
         if (!response.ok) throw new Error("local demo");
         const data = await response.json() as { documents: SalesDocument[] };
         if (!active) return;
@@ -45,7 +46,7 @@ export function BusinessSales({ onBack }: { onBack: () => void }) {
   const totals = useMemo(() => documents.reduce((value, document) => ({ net: value.net + Number(document.net_total), gross: value.gross + Number(document.gross_total) }), { net: 0, gross: 0 }), [documents]);
   const announce = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 3600); };
   const refresh = async () => {
-    const response = await fetch("/api/sales-documents", { cache: "no-store" });
+    const response = await apiFetch("/api/sales-documents", { cache: "no-store" });
     const data = await response.json() as { documents?: SalesDocument[]; error?: string };
     if (!response.ok || !data.documents) throw new Error(data.error ?? "Sales documents could not be refreshed.");
     setDocuments(data.documents);
@@ -58,7 +59,7 @@ export function BusinessSales({ onBack }: { onBack: () => void }) {
     const payload = { documentType, counterpartyName: counterpartyName.trim() || null, issueDate, dueDate: dueDate || null, lines: lines.map((line) => ({ description: line.description.trim(), quantity: Number(line.quantity), unitPrice: Number(line.unitPrice), unit: line.unit || null })) };
     try {
       if (remote) {
-        const response = await fetch("/api/sales-documents", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+        const response = await apiFetch("/api/sales-documents", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
         const data = await response.json() as { error?: string; documentNumber?: string };
         if (!response.ok) throw new Error(data.error ?? "Document could not be saved.");
         await refresh(); announce(`${data.documentNumber ?? "Draft"} saved.`);
@@ -76,7 +77,7 @@ export function BusinessSales({ onBack }: { onBack: () => void }) {
     if (!remote) return;
     setBusy(true);
     try {
-      const response = await fetch("/api/sales-documents/aade-sync", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+      const response = await apiFetch("/api/sales-documents/aade-sync", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
       const data = await response.json() as { imported?: number; cancellations?: number; error?: string };
       if (!response.ok) throw new Error(data.error ?? "AADE sync could not be completed.");
       await refresh(); announce(`AADE sync complete · ${data.imported ?? 0} documents checked · ${data.cancellations ?? 0} cancellations.`);

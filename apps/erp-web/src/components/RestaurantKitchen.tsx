@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ArrowLeft, ChefHat, ImagePlus, Plus, Utensils, Wine } from "lucide-react";
@@ -23,7 +24,7 @@ export function RestaurantKitchen({ onBack }: { onBack: () => void }) {
     let active = true;
     void (async () => {
       try {
-        const response = await fetch("/api/restaurant/menu", { cache: "no-store" });
+        const response = await apiFetch("/api/restaurant/menu", { cache: "no-store" });
         if (!response.ok) throw new Error("local menu");
         const data = await response.json();
         if (!active) return;
@@ -45,7 +46,7 @@ export function RestaurantKitchen({ onBack }: { onBack: () => void }) {
   }, []);
 
   const refresh = async () => {
-    const response = await fetch("/api/restaurant/menu", { cache: "no-store" });
+    const response = await apiFetch("/api/restaurant/menu", { cache: "no-store" });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error ?? "Menu could not be refreshed.");
     setItems(data.items.map((item: { id: string; name: string; category: string; unit_price: string; kitchen_station: "kitchen" | "bar"; imageUrl?: string | null }) => ({
@@ -59,7 +60,7 @@ export function RestaurantKitchen({ onBack }: { onBack: () => void }) {
     const newItem: RestaurantMenuItem = { id: `local-menu-${Date.now()}`, name: name.trim(), category: category.trim(), unitPrice: Number(price), kitchenStation: station, available: true, imageUrl: null };
     if (!newItem.name || !newItem.category || !Number.isFinite(newItem.unitPrice) || newItem.unitPrice < 0) return;
     if (remote) {
-      const response = await fetch("/api/restaurant/menu", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: newItem.name, category: newItem.category, unitPrice: newItem.unitPrice, kitchenStation: newItem.kitchenStation }) });
+      const response = await apiFetch("/api/restaurant/menu", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: newItem.name, category: newItem.category, unitPrice: newItem.unitPrice, kitchenStation: newItem.kitchenStation }) });
       const data = await response.json();
       if (!response.ok) { announce(data.error ?? "Menu item could not be added."); return; }
       await refresh();
@@ -78,7 +79,7 @@ export function RestaurantKitchen({ onBack }: { onBack: () => void }) {
       if (remote) {
         const formData = new FormData();
         formData.set("image", file);
-        const response = await fetch(`/api/restaurant/menu/${item.id}/image`, { method: "PUT", body: formData });
+        const response = await apiFetch(`/api/restaurant/menu/${item.id}/image`, { method: "PUT", body: formData });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error ?? "Photo upload failed.");
         await refresh();

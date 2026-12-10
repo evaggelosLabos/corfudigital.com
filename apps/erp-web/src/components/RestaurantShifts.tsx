@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, Banknote, Check, Clock3, Plus, UserRound, Wallet } from "lucide-react";
@@ -35,10 +36,10 @@ export function RestaurantShifts({ onBack }: { onBack: () => void }) {
     let active = true;
     void (async () => {
       try {
-        const response = await fetch("/api/restaurant/shifts", { cache: "no-store" });
+        const response = await apiFetch("/api/restaurant/shifts", { cache: "no-store" });
         if (!response.ok) throw new Error("local demo mode");
         const data = await response.json();
-        const sessionResponse = await fetch("/api/session", { cache: "no-store" });
+        const sessionResponse = await apiFetch("/api/session", { cache: "no-store" });
         const session = sessionResponse.ok ? await sessionResponse.json() : { role: "staff" };
         if (!active) return;
         const manageable = ["owner", "admin", "manager"].includes(session.role);
@@ -61,7 +62,7 @@ export function RestaurantShifts({ onBack }: { onBack: () => void }) {
   }, []);
 
   const refresh = async () => {
-    const response = await fetch("/api/restaurant/shifts", { cache: "no-store" });
+    const response = await apiFetch("/api/restaurant/shifts", { cache: "no-store" });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error ?? "Could not refresh shifts.");
     setWaiters(data.waiters); setRegisters(data.registers); setShifts(data.shifts);
@@ -76,7 +77,7 @@ export function RestaurantShifts({ onBack }: { onBack: () => void }) {
     const name = newName.trim();
     if (!name) return;
     if (remote) {
-      const response = await fetch("/api/restaurant/staff", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ displayName: name, phone: newPhone, jobCategory: "waiter" }) });
+      const response = await apiFetch("/api/restaurant/staff", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ displayName: name, phone: newPhone, jobCategory: "waiter" }) });
       const data = await response.json();
       if (!response.ok) { announce(data.error ?? "Waiter could not be added."); return; }
       await refresh();
@@ -93,7 +94,7 @@ export function RestaurantShifts({ onBack }: { onBack: () => void }) {
     const register = registers.find((item) => item.id === registerId);
     if (!waiter || !register || !Number.isFinite(amount) || amount < 0) return;
     if (remote) {
-      const response = await fetch("/api/restaurant/shifts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ waiterId, registerId, openingFloat: amount }) });
+      const response = await apiFetch("/api/restaurant/shifts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ waiterId, registerId, openingFloat: amount }) });
       const data = await response.json();
       if (!response.ok) { announce(data.error ?? "Shift could not be opened."); return; }
       await refresh();
@@ -108,7 +109,7 @@ export function RestaurantShifts({ onBack }: { onBack: () => void }) {
     const amount = Number(cashAmount);
     if (!Number.isFinite(amount) || amount <= 0) return;
     if (remote) {
-      const response = await fetch(`/api/restaurant/shifts/${shift.id}/cash`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ movementType, amount, note: movementType === "cash_drop" ? "Cash drop" : movementType === "cash_in" ? "Cash received" : "Cash paid out" }) });
+      const response = await apiFetch(`/api/restaurant/shifts/${shift.id}/cash`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ movementType, amount, note: movementType === "cash_drop" ? "Cash drop" : movementType === "cash_in" ? "Cash received" : "Cash paid out" }) });
       const data = await response.json();
       if (!response.ok) { announce(data.error ?? "Cash movement could not be recorded."); return; }
       await refresh();
@@ -122,7 +123,7 @@ export function RestaurantShifts({ onBack }: { onBack: () => void }) {
     const countedCash = Number(closingCash[shift.id] ?? shift.current_cash);
     if (!Number.isFinite(countedCash) || countedCash < 0) return;
     if (remote) {
-      const response = await fetch(`/api/restaurant/shifts/${shift.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ countedCash }) });
+      const response = await apiFetch(`/api/restaurant/shifts/${shift.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ countedCash }) });
       const data = await response.json();
       if (!response.ok) { announce(data.error ?? "Shift could not be closed."); return; }
       await refresh();

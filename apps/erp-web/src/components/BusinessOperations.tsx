@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ArrowLeft, CalendarClock, Check, ClipboardList, MapPin, Plus, Search, UserRound, X } from "lucide-react";
@@ -46,7 +47,7 @@ export function BusinessOperations({ onBack, sector = "business", initialKind = 
     let active = true;
     void (async () => {
       try {
-        const response = await fetch(operationsUrl, { cache: "no-store" });
+        const response = await apiFetch(operationsUrl, { cache: "no-store" });
         if (!response.ok) throw new Error("local demo mode");
         const data = await response.json() as Operations;
         if (!active) return;
@@ -65,7 +66,7 @@ export function BusinessOperations({ onBack, sector = "business", initialKind = 
   }, [kind, query, records]);
   const notify = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(""), 3000); };
   const refresh = async () => {
-    const response = await fetch(operationsUrl, { cache: "no-store" });
+    const response = await apiFetch(operationsUrl, { cache: "no-store" });
     const data = await response.json() as Operations & { error?: string };
     if (!response.ok) throw new Error(data.error ?? "Operations could not be refreshed.");
     setRecords(data);
@@ -77,7 +78,7 @@ export function BusinessOperations({ onBack, sector = "business", initialKind = 
         ? { kind, sector, customerName: form.customerName, title: form.title, details: form.details, location: form.location, assignedTo: form.assignedTo, priority: form.priority, scheduledAt: form.scheduledAt ? new Date(form.scheduledAt).toISOString() : null, dueAt: form.dueAt ? new Date(form.dueAt).toISOString() : null }
         : { kind, sector, customerName: form.customerName, title: form.title, details: form.details, location: form.location, assignedTo: form.assignedTo, startsAt: new Date(form.startsAt).toISOString(), endsAt: new Date(form.endsAt).toISOString() };
       if (remote) {
-        const response = await fetch("/api/operations", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+        const response = await apiFetch("/api/operations", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
         const data = await response.json() as { error?: string };
         if (!response.ok) throw new Error(data.error ?? "The operation could not be saved.");
         await refresh();
@@ -99,7 +100,7 @@ export function BusinessOperations({ onBack, sector = "business", initialKind = 
     if (!nextStatus) return;
     try {
       if (remote) {
-        const response = await fetch(`/api/operations/${item.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, sector, status: nextStatus }) });
+        const response = await apiFetch(`/api/operations/${item.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, sector, status: nextStatus }) });
         const data = await response.json() as { error?: string };
         if (!response.ok) throw new Error(data.error ?? "Status could not be updated.");
         await refresh();

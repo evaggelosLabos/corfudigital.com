@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, CircleHelp, MessageCircle, Send, ShieldCheck } from "lucide-react";
@@ -19,14 +20,14 @@ export function PartnerPortalChat({ token }: { token: string }) {
   const [busy, setBusy] = useState(false);
   const endOfMessages = useRef<HTMLDivElement>(null);
   const refresh = useCallback(async () => {
-    try { const response = await fetch(portalApi(token), { cache: "no-store" }); const body = await response.json() as PortalData; if (!response.ok) throw new Error(body.error ?? "Ο σύνδεσμος συνομιλίας δεν είναι ενεργός."); setData(body); setError(""); }
+    try { const response = await apiFetch(portalApi(token), { cache: "no-store" }); const body = await response.json() as PortalData; if (!response.ok) throw new Error(body.error ?? "Ο σύνδεσμος συνομιλίας δεν είναι ενεργός."); setData(body); setError(""); }
     catch (reason) { setError(reason instanceof Error ? reason.message : "Η συνομιλία δεν είναι διαθέσιμη."); }
   }, [token]);
   useEffect(() => { void refresh(); const timer = window.setInterval(() => void refresh(), 5_000); return () => window.clearInterval(timer); }, [refresh]);
   useEffect(() => { endOfMessages.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [data.messages]);
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); if (!draft.trim()) return; setBusy(true); setError("");
-    try { const response = await fetch(portalApi(token), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: draft.trim() }) }); const result = await response.json() as { error?: string }; if (!response.ok) throw new Error(result.error ?? "Το μήνυμα δεν στάλθηκε."); setDraft(""); await refresh(); }
+    try { const response = await apiFetch(portalApi(token), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: draft.trim() }) }); const result = await response.json() as { error?: string }; if (!response.ok) throw new Error(result.error ?? "Το μήνυμα δεν στάλθηκε."); setDraft(""); await refresh(); }
     catch (reason) { setError(reason instanceof Error ? reason.message : "Το μήνυμα δεν στάλθηκε."); }
     finally { setBusy(false); }
   };

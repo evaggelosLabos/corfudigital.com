@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, BedDouble, CalendarDays, Check, ChevronRight, CircleAlert, ClipboardCheck, DoorOpen, House, Plus, Search, Sparkles, Users, X } from "lucide-react";
@@ -49,7 +50,7 @@ export function AccommodationWorkspace({ onBack }: { onBack: () => void }) {
   const [roomForm, setRoomForm] = useState({ code: "", name: "", unitType: "room", capacityAdults: "2", capacityChildren: "0", floor: "", nightlyRate: "" });
 
   const load = async () => {
-    const response = await fetch("/api/accommodation", { cache: "no-store" });
+    const response = await apiFetch("/api/accommodation", { cache: "no-store" });
     if (!response.ok) throw new Error("local demo mode");
     const result = await response.json() as Data;
     setData(result); setRemote(true); setReady(true);
@@ -58,7 +59,7 @@ export function AccommodationWorkspace({ onBack }: { onBack: () => void }) {
     let active = true;
     void (async () => {
       try {
-        const response = await fetch("/api/accommodation", { cache: "no-store" });
+        const response = await apiFetch("/api/accommodation", { cache: "no-store" });
         if (!response.ok) throw new Error("local demo mode");
         const result = await response.json() as Data;
         if (active) { setData(result); setRemote(true); setReady(true); }
@@ -90,7 +91,7 @@ export function AccommodationWorkspace({ onBack }: { onBack: () => void }) {
   const persistLocal = (next: Data) => { setData(next); window.localStorage.setItem(localKey, JSON.stringify(next)); };
   const mutate = async (id: string, payload: Record<string, unknown>, kind: "stay" | "unit") => {
     if (remote) {
-      const response = await fetch(`/api/accommodation/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...payload, kind }) });
+      const response = await apiFetch(`/api/accommodation/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...payload, kind }) });
       const result = await response.json() as { error?: string };
       if (!response.ok) throw new Error(result.error ?? "The update could not be saved.");
       await load();
@@ -122,7 +123,7 @@ export function AccommodationWorkspace({ onBack }: { onBack: () => void }) {
         ? { kind: "stay", guestName: stayForm.guestName.trim(), guestPhone: stayForm.guestPhone.trim() || null, guestEmail: stayForm.guestEmail.trim() || null, checkInDate: stayForm.checkInDate, checkOutDate: stayForm.checkOutDate, adults: Number(stayForm.adults), children: Number(stayForm.children), unitId: stayForm.unitId || null, bookingSource: stayForm.bookingSource, nightlyRate: stayForm.nightlyRate === "" ? 0 : Number(stayForm.nightlyRate), notes: stayForm.notes.trim() || null, status: stayForm.status }
         : { kind: "unit", code: roomForm.code.trim(), name: roomForm.name.trim(), unitType: roomForm.unitType, capacityAdults: Number(roomForm.capacityAdults), capacityChildren: Number(roomForm.capacityChildren), floor: roomForm.floor.trim() || null, nightlyRate: roomForm.nightlyRate === "" ? 0 : Number(roomForm.nightlyRate) };
       if (remote) {
-        const response = await fetch("/api/accommodation", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+        const response = await apiFetch("/api/accommodation", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
         const result = await response.json() as { error?: string };
         if (!response.ok) throw new Error(result.error ?? "The record could not be saved.");
         await load();

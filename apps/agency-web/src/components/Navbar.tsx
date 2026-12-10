@@ -122,6 +122,9 @@ export function Navbar({ showBackToHome = false }: NavbarProps) {
 
         {/* Right Desktop Controls & Mobile Hamburger Trigger */}
         <div className="flex shrink-0 items-center gap-1 sm:gap-4">
+          <Link href="/erp" className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-800 transition hover:border-blue-300 hover:bg-blue-100 sm:px-4 sm:text-sm">
+            {isEl ? "ERP επιχειρήσεων" : "Business ERP"}<ArrowRight className="h-3.5 w-3.5" />
+          </Link>
           <LanguageToggle />
 
           <a href={`/${lang}#contact`} className="hidden sm:inline-block">
@@ -181,6 +184,9 @@ export function Navbar({ showBackToHome = false }: NavbarProps) {
 
             {/* Mobile Actions & Call To Action */}
             <div className="pt-4 border-t border-slate-100 space-y-3">
+              <Link href="/erp" onClick={() => setIsOpen(false)} className="w-full flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-bold text-blue-800">
+                {isEl ? "Άνοιγμα ERP επιχειρήσεων" : "Open Business ERP"}<ArrowRight className="h-4 w-4" />
+              </Link>
               <Link
                 href={`/${lang}#contact`}
                 onClick={() => setIsOpen(false)}

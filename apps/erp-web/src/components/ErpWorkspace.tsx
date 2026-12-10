@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { advanceTransferStatus, type BusinessSector, type TransferStatus } from "@repo/erp-core";
@@ -238,12 +239,12 @@ export function ErpWorkspace() {
     try { const saved = window.localStorage.getItem("corfu-digital-erp-transfers-v1"); if (saved) setTransferRows(JSON.parse(saved) as OperationRow[]); } catch { /* use the sample rows */ }
     try { const saved = window.localStorage.getItem("corfu-digital-erp-reservations-v1"); if (saved) setReservationRows(JSON.parse(saved) as OperationRow[]); } catch { /* use the sample rows */ }
     setTransferStorageReady(true);
-    void fetch("/api/transfers", { cache: "no-store" }).then(async (response) => {
+    void apiFetch("/api/transfers", { cache: "no-store" }).then(async (response) => {
       if (!response.ok) return;
       const data = await response.json() as { bookings: ApiTransfer[] };
       setTransferRows(data.bookings.map(fromApiTransfer)); setRemoteTransfers(true);
     }).catch(() => undefined);
-    void fetch("/api/transfers/resources", { cache: "no-store" }).then(async (response) => {
+    void apiFetch("/api/transfers/resources", { cache: "no-store" }).then(async (response) => {
       if (response.ok) setTransferResources(await response.json() as TransferResources);
     }).catch(() => undefined);
   }, []);
@@ -270,9 +271,9 @@ export function ErpWorkspace() {
       const [hours, minutes] = pickupTime.split(":").map(Number);
       serviceDate.setHours(hours ?? 12, minutes ?? 0, 0, 0);
       try {
-        const response = await fetch("/api/transfers", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ guestName: name, pickup: pickup.trim(), destination: destination.trim(), serviceAt: serviceDate.toISOString(), passengerCount: Number(passengers), arrivalReference: flight.trim() || null }) });
+        const response = await apiFetch("/api/transfers", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ guestName: name, pickup: pickup.trim(), destination: destination.trim(), serviceAt: serviceDate.toISOString(), passengerCount: Number(passengers), arrivalReference: flight.trim() || null }) });
         if (!response.ok) { const result = await response.json().catch(() => ({})) as { error?: string }; showNotice(result.error ?? "Booking could not be saved."); return; }
-        const result = await fetch("/api/transfers", { cache: "no-store" });
+        const result = await apiFetch("/api/transfers", { cache: "no-store" });
         if (result.ok) setTransferRows(((await result.json()) as { bookings: ApiTransfer[] }).bookings.map(fromApiTransfer));
       } catch { showNotice("Could not reach the shared transfer service."); return; }
       setGuestName(""); setPickup(""); setDestination(""); setPickupTime("12:00"); setPassengers("2"); setFlight(""); setCreateOpen(false); setSector("transfers"); setActive("dispatch"); showNotice("Booking saved to the shared dispatch board."); return;
@@ -293,7 +294,7 @@ export function ErpWorkspace() {
     const next = advanceTransferStatus(statusKey[row.status] ?? "confirmed");
     if (remoteTransfers && row.id) {
       try {
-        const response = await fetch(`/api/transfers/${row.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ status: next }) });
+        const response = await apiFetch(`/api/transfers/${row.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ status: next }) });
         if (!response.ok) { const result = await response.json().catch(() => ({})) as { error?: string }; showNotice(result.error ?? "Transfer status could not be updated."); return; }
       } catch { showNotice("Could not reach the shared transfer service."); return; }
     }
@@ -310,9 +311,9 @@ export function ErpWorkspace() {
     const selectedVehicle = transferResources.vehicles.find((vehicle) => vehicle.id === assignedVehicle);
     if (remoteTransfers && assignmentRow.id) {
       try {
-        const response = await fetch(`/api/transfers/${assignmentRow.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ driverId: assignedDriver, vehicleId: assignedVehicle }) });
+        const response = await apiFetch(`/api/transfers/${assignmentRow.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ driverId: assignedDriver, vehicleId: assignedVehicle }) });
         if (!response.ok) { const result = await response.json().catch(() => ({})) as { error?: string }; showNotice(result.error ?? "Assignment could not be saved."); return; }
-        const result = await fetch("/api/transfers", { cache: "no-store" });
+        const result = await apiFetch("/api/transfers", { cache: "no-store" });
         if (result.ok) setTransferRows(((await result.json()) as { bookings: ApiTransfer[] }).bookings.map(fromApiTransfer));
       } catch { showNotice("Could not reach the shared transfer service."); return; }
     } else {
