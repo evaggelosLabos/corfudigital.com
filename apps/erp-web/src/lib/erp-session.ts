@@ -18,6 +18,19 @@ function signature(payload: string): Buffer {
   return createHmac("sha256", sessionSecret()).update(`v1.${payload}`).digest();
 }
 
+export function createSessionToken(identity: TenantIdentity): string {
+  const payload = Buffer.from(JSON.stringify({ ...identity, expiresAt: Math.floor(Date.now() / 1000) + sessionLifetimeSeconds } satisfies SessionPayload)).toString("base64url");
+  return `${payload}.${signature(payload).toString("base64url")}`;
+}
+
+export function erpSessionCookie(identity: TenantIdentity) {
+  return {
+    name: cookieName,
+    value: createSessionToken(identity),
+    options: { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict" as const, path: "/", maxAge: sessionLifetimeSeconds },
+  };
+}
+
 export function isDemoLoginEnabled(): boolean {
   return process.env.NODE_ENV !== "production" && process.env.ERP_ENABLE_DEMO_LOGIN === "true";
 }
@@ -30,8 +43,7 @@ export function createDemoSessionToken(): string {
     organizationId: "10000000-0000-4000-8000-000000000001",
     branchId: "20000000-0000-4000-8000-000000000001",
   };
-  const payload = Buffer.from(JSON.stringify({ ...identity, expiresAt: Math.floor(Date.now() / 1000) + sessionLifetimeSeconds } satisfies SessionPayload)).toString("base64url");
-  return `${payload}.${signature(payload).toString("base64url")}`;
+  return createSessionToken(identity);
 }
 
 function verifySessionToken(token: string): TenantIdentity | null {
@@ -59,15 +71,9 @@ export async function readErpIdentity(): Promise<TenantIdentity | null> {
 }
 
 export function demoSessionCookie() {
-  return {
-    name: cookieName,
-    value: createDemoSessionToken(),
-    options: {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict" as const,
-      path: "/",
-      maxAge: sessionLifetimeSeconds,
-    },
-  };
+  return erpSessionCookie({
+    userId: "30000000-0000-4000-8000-000000000001",
+    organizationId: "10000000-0000-4000-8000-000000000001",
+    branchId: "20000000-0000-4000-8000-000000000001",
+  });
 }

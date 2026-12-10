@@ -1,5 +1,6 @@
 import { ErpWorkspace } from "@/components/ErpWorkspace";
+import { ErpAuthGate } from "@/components/ErpAuthGate";
 
 export default function Home() {
-  return <ErpWorkspace />;
+  return <ErpAuthGate><ErpWorkspace /></ErpAuthGate>;
 }
