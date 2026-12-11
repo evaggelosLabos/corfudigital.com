@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Badge, Button } from "@repo/ui";
-import { ArrowLeft, CheckCircle2, CreditCard, Database, MessageSquare, Cpu } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, CreditCard, Database, MessageSquare, Cpu } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "../context/LanguageContext";
 import { Navbar } from "../components/Navbar";
@@ -102,6 +102,34 @@ export function DigitalTransformationView() {
                 ? "Έξυπνα πολυγλωσσικά AI chatbots που απαντούν αυτόματα σε ερωτήσεις πελατών, συγκεντρώνουν στοιχεία επικοινωνίας και κλείνουν ραντεβού 24 ώρες το 24ωρο."
                 : "Intelligent multilingual AI chatbots that answer customer questions, qualify incoming leads, and capture phone numbers around the clock."}
             </p>
+          </div>
+        </div>
+
+        {/* Corfu Digital ERP */}
+        <div className="mt-10 overflow-hidden rounded-3xl bg-slate-950 text-white shadow-xl">
+          <div className="grid gap-8 p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="max-w-3xl">
+              <span className="inline-flex rounded-full border border-blue-400/30 bg-blue-400/10 px-3 py-1 text-xs font-bold tracking-widest text-blue-200">
+                CORFU DIGITAL ERP
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                {isEl ? "Η καθημερινή λειτουργία της επιχείρησής σας, σε ένα μέρος." : "Run your day-to-day business from one place."}
+              </h2>
+              <p className="mt-4 max-w-2xl leading-relaxed text-slate-300">
+                {isEl
+                  ? "Οργανώστε κρατήσεις και μεταφορές, παρακολουθήστε οχήματα και συντονίστε τραπέζια, μενού, παραγγελίες, βάρδιες και ταμεία μέσα από ένα ενιαίο σύστημα."
+                  : "Organise bookings and transfers, track vehicles, and coordinate tables, menus, orders, shifts, and cash registers in one connected workspace."}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-200">
+                {(isEl ? ["Μεταφορές & στόλος", "Εστίαση & PDA", "Βάρδιες & ταμεία", "Συνεργασία με συνεργάτες"] : ["Transfers & fleet", "Restaurants & PDA", "Shifts & cash", "Partner messaging"]).map((feature) => (
+                  <span key={feature} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5">{feature}</span>
+                ))}
+              </div>
+            </div>
+            <Link href="/erp" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-500 px-5 py-3.5 font-bold text-white transition hover:bg-blue-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
+              {isEl ? "Δείτε το Corfu Digital ERP" : "Explore Corfu Digital ERP"}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
 
