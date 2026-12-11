@@ -8,24 +8,24 @@ import { Navbar } from "../components/Navbar";
 import { WebsiteFaq } from "../components/WebsiteFaq";
 
 const projects = [
-  { name: "Marcopolo Hotel", url: "https://marcopolocorfu.com", type: { el: "Ξενοδοχείο", en: "Hotel" }, description: { el: "Ιστοσελίδα ξενοδοχείου στην Παλιά Πόλη, με παρουσίαση δωματίων και δυνατότητα απευθείας κράτησης.", en: "A Corfu Town hotel website presenting rooms and supporting direct reservations." } },
-  { name: "AEOLINA Luxury Villas", url: "https://aeolinavillas.com", type: { el: "Βίλες", en: "Villas" }, description: { el: "Παρουσίαση πολυτελών βιλών και πλατφόρμα απευθείας κρατήσεων με συγχρονισμό διαθεσιμότητας.", en: "A luxury villa website and direct booking platform with calendar availability synchronization." } },
-  { name: "ion-boats", url: "https://ion-boats.com", type: { el: "Ενοικιάσεις σκαφών", en: "Boat rentals" }, description: { el: "Παρουσίαση ιδιωτικών εκδρομών, επιλογή πακέτων και online κρατήσεις για σκάφη στην Κέρκυρα.", en: "Private boat trips presented with package selection and online booking for visitors to Corfu." } },
-  { name: "Corfu Transfers", url: "https://corfutransfersapp.com", type: { el: "Μεταφορές", en: "Transfers" }, description: { el: "Σύστημα κρατήσεων μεταφορών με προγραμματισμό παραλαβών και τιμολόγηση διαδρομών.", en: "A transfer booking system with pickup scheduling and route pricing." } },
+  { name: "Marcopolo Hotel", url: "https://marcopolocorfu.com", type: { el: "Ξενοδοχείο · Παλιά Πόλη", en: "Hotel · Corfu Old Town" }, description: { el: "Ιστοσελίδα για το Marcopolo Hotel στην Παλιά Πόλη, με παρουσίαση δωματίων και απευθείας κρατήσεις.", en: "A hotel website for Marcopolo in Corfu Old Town, presenting its rooms and direct reservation option." } },
+  { name: "SeaMemories360", url: "https://www.seamemories360.com", type: { el: "Θαλάσσιες εμπειρίες · Κέρκυρα", en: "Sea experiences · Corfu" }, description: { el: "Ιστοσελίδα για θαλάσσιες εμπειρίες στην Κέρκυρα, με υποβρύχια βίντεο, snorkeling και ενοικίαση sea scooter.", en: "A Corfu sea-experience website featuring underwater video, snorkeling memories, and sea scooter rental." } },
+  { name: "ion-boats", url: "https://ion-boats.com", type: { el: "Σκάφη · Μπενίτσες & Παξοί", en: "Boat trips · Benitses & Paxos" }, description: { el: "Εκδρομές με σκάφος, επιλογή πακέτων και online κρατήσεις για θαλάσσιες εμπειρίες στην Κέρκυρα και τους Παξούς.", en: "Boat trips, package selection, and online bookings for sea experiences around Corfu and Paxos." } },
+  { name: "Corfu Transfers", url: "https://corfutransfersapp.com", type: { el: "Μεταφορές · Αεροδρόμιο & λιμάνι", en: "Transfers · Airport & port" }, description: { el: "Σύστημα κρατήσεων με τιμολόγηση διαδρομών, προγραμματισμό παραλαβών και ειδοποιήσεις οδηγών.", en: "A transfer booking system with route pricing, pickup scheduling, and driver notifications." } },
 ];
 
 export function WebsiteDevelopmentView() {
   const { lang } = useLanguage();
   const isEl = lang === "el";
   const features = [
-    { icon: Building2, title: isEl ? "Ιστοσελίδες επιχειρήσεων" : "Business websites", text: isEl ? "Καθαρή παρουσίαση υπηρεσιών, περιεχομένου και στοιχείων επικοινωνίας, προσαρμοσμένη στην ταυτότητα της επιχείρησής σας." : "A clear presentation of your services, content, and contact details, shaped around your business identity." },
-    { icon: Smartphone, title: isEl ? "Σχεδιασμός για κινητά" : "Designed for mobile", text: isEl ? "Εύκολη πλοήγηση και γρήγορη πρόσβαση στις βασικές πληροφορίες από κινητά, tablet και υπολογιστές." : "Simple navigation and quick access to key information on phones, tablets, and desktop computers." },
-    { icon: Search, title: isEl ? "Τεχνική βάση για SEO" : "SEO-ready foundations", text: isEl ? "Σωστή δομή σελίδων, μεταδεδομένα, εσωτερικοί σύνδεσμοι και sitemap, ώστε οι μηχανές αναζήτησης να κατανοούν το περιεχόμενο." : "Structured pages, metadata, internal links, and a sitemap help search engines understand your content." },
-    { icon: Compass, title: isEl ? "Λύσεις για τουρισμό" : "Tourism-focused solutions", text: isEl ? "Ιστοσελίδες και λειτουργίες για ξενοδοχεία, βίλες, δραστηριότητες και μεταφορές, με δυνατότητα online αιτημάτων ή κρατήσεων." : "Websites and features for hotels, villas, activities, and transfers, with options for online enquiries or bookings." },
+    { icon: Building2, title: isEl ? "Ιστοσελίδες για επιχειρήσεις της Κέρκυρας" : "Websites for Corfu businesses", text: isEl ? "Οργανώνουμε υπηρεσίες, πληροφορίες και στοιχεία επικοινωνίας σε σελίδες που βοηθούν τον πελάτη να καταλάβει τι προσφέρετε και πώς θα επικοινωνήσει μαζί σας." : "We organise your services, useful information, and contact details into pages that help customers understand what you offer and how to reach you." },
+    { icon: Smartphone, title: isEl ? "Πληροφορίες εύκολες στο κινητό" : "Clear on a visitor’s phone", text: isEl ? "Σχεδιάζουμε πρώτα τις βασικές διαδρομές του επισκέπτη: να βρει δωμάτια, υπηρεσίες, σημείο παραλαβής ή τρόπο επικοινωνίας χωρίς περιττά βήματα." : "We plan around the tasks visitors need to complete on mobile: finding rooms, services, pickup details, or a way to contact you." },
+    { icon: Search, title: isEl ? "Δομή που εξηγεί την επιχείρησή σας" : "A structure that explains your business", text: isEl ? "Καθαροί τίτλοι, ξεχωριστές σελίδες υπηρεσιών, χρήσιμες εσωτερικές συνδέσεις και σωστά μεταδεδομένα βοηθούν ανθρώπους και μηχανές αναζήτησης να κατανοούν το περιεχόμενο." : "Clear headings, focused service pages, useful internal links, and accurate metadata help visitors and search engines understand the site." },
+    { icon: Compass, title: isEl ? "Λειτουργίες για τουρισμό και κρατήσεις" : "Tourism and booking features", text: isEl ? "Ανάλογα με το έργο, σχεδιάζουμε παρουσίαση καταλυμάτων ή εκδρομών, αιτήματα ενδιαφέροντος, επιλογή πακέτων και σύνδεση με συστήματα κρατήσεων." : "Depending on the project, we build property or trip pages, enquiry flows, package selection, and connections to booking systems." },
   ];
   const steps = isEl
-    ? ["Συζητάμε τους στόχους, το κοινό και το περιεχόμενο.", "Σχεδιάζουμε τη δομή και την εμφάνιση της ιστοσελίδας.", "Υλοποιούμε, ελέγχουμε σε κινητά και υπολογιστές και δημοσιεύουμε.", "Σας βοηθάμε με τις επόμενες βελτιώσεις και την ενημέρωση περιεχομένου."]
-    : ["We discuss your goals, audience, and content.", "We plan the site structure and visual direction.", "We build, review on mobile and desktop, and launch.", "We help with follow-up improvements and content updates."];
+    ? ["Ορίζουμε το κοινό, τις υπηρεσίες, τις γλώσσες και την ενέργεια που θέλετε να κάνει ο επισκέπτης.", "Σχεδιάζουμε τη δομή και το περιεχόμενο πριν οριστικοποιήσουμε την εμφάνιση.", "Κατασκευάζουμε την ιστοσελίδα και ελέγχουμε φόρμες, βασικές λειτουργίες και προβολή σε κινητά και υπολογιστές.", "Δημοσιεύουμε, οργανώνουμε τη φιλοξενία και συμφωνούμε πώς θα γίνονται οι ενημερώσεις και η τεχνική υποστήριξη."]
+    : ["We define your audience, services, languages, and the action visitors should take.", "We plan the page structure and content before settling the visual direction.", "We build the site and review forms, key features, and layouts on phones and desktops.", "We launch, arrange hosting, and agree how updates and technical support will work."];
 
   return (
     <main className="min-h-screen bg-slate-50 font-sans text-slate-900">
@@ -34,10 +34,10 @@ export function WebsiteDevelopmentView() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
           <Badge color="blue">{isEl ? "Corfu Digital · Κέρκυρα" : "Corfu Digital · Corfu, Greece"}</Badge>
           <h1 className="mt-5 text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
-            {isEl ? "Κατασκευή ιστοσελίδων στην Κέρκυρα" : "Website design and development in Corfu"}
+            {isEl ? "Κατασκευή ιστοσελίδων στην Κέρκυρα για επιχειρήσεις και τουρισμό" : "Web Development in Corfu for Businesses and Tourism"}
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg sm:text-xl leading-relaxed text-slate-600">
-            {isEl ? "Σχεδιάζουμε και κατασκευάζουμε σύγχρονες ιστοσελίδες για επιχειρήσεις της Κέρκυρας — από την πρώτη παρουσίαση της εταιρείας σας μέχρι σύνθετες λύσεις για τουρισμό και κρατήσεις." : "We design and build modern websites for Corfu businesses—from a clear company presence to more advanced tourism and booking solutions."}
+            {isEl ? "Κατασκευάζουμε ιστοσελίδες για επιχειρήσεις στην Κέρκυρα, από εταιρικές παρουσιάσεις και φόρμες ενδιαφέροντος μέχρι online κρατήσεις για καταλύματα, εκδρομές και μεταφορές." : "We build websites for businesses in Corfu, from company sites and enquiry forms to online booking journeys for accommodation, boat trips, and transfers."}
           </p>
           <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3">
             <Link href={`/${lang}#contact`}><Button size="lg" variant="primary">{isEl ? "Συζητήστε το έργο σας" : "Discuss your project"}<ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
@@ -49,8 +49,8 @@ export function WebsiteDevelopmentView() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
         <div className="max-w-2xl mb-10">
           <p className="text-sm font-bold uppercase tracking-wider text-blue-700">{isEl ? "Τι μπορούμε να αναλάβουμε" : "What we can build"}</p>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold">{isEl ? "Ιστοσελίδα σχεδιασμένη γύρω από τη δική σας επιχείρηση" : "A website shaped around your business"}</h2>
-          <p className="mt-4 text-slate-600 leading-relaxed">{isEl ? "Κάθε έργο ξεκινά από τις ανάγκες σας και από το τι χρειάζεται να βρίσκει και να κάνει ο επισκέπτης." : "Every project starts with your needs and what visitors need to find and do."}</p>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold">{isEl ? "Τι χρειάζεται να βρίσκει και να κάνει ο πελάτης σας;" : "What should a customer find and do on your website?"}</h2>
+          <p className="mt-4 text-slate-600 leading-relaxed">{isEl ? "Ξεκινάμε από την πραγματική διαδρομή του πελάτη: αναζήτηση υπηρεσίας, αξιολόγηση επιλογών και επικοινωνία ή κράτηση. Η δομή της ιστοσελίδας ακολουθεί αυτή τη διαδρομή." : "We start with the customer’s real journey: finding a service, comparing options, and getting in touch or making a booking. The site structure follows that journey."}</p>
         </div>
         <div className="grid sm:grid-cols-2 gap-5">
           {features.map(({ icon: Icon, title, text }) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm">
@@ -62,20 +62,20 @@ export function WebsiteDevelopmentView() {
       </section>
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-        <h2 className="text-3xl font-bold">{isEl ? "Τι περιλαμβάνει μια ιστοσελίδα;" : "What can your website include?"}</h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-3 text-slate-700 leading-relaxed">
-          <p>{isEl ? "Η δομή και οι σελίδες σχεδιάζονται γύρω από τις υπηρεσίες σας. Μπορούν να περιλαμβάνουν παρουσίαση έργων, φόρμα επικοινωνίας και περισσότερες από μία γλώσσες, ανάλογα με τις ανάγκες σας." : "Your site can include service pages, a portfolio, contact forms and multiple languages, depending on your needs."}</p>
-          <p>{isEl ? "Για καταλύματα, σκάφη ή μεταφορές, συζητάμε αν χρειάζεστε απλά αιτήματα ή online κρατήσεις, πληρωμές και διασύνδεση με υπάρχοντα εργαλεία." : "For accommodation, boats or transfers, we discuss whether enquiries, online bookings, payments or existing system integrations are appropriate."}</p>
-          <p>{isEl ? "Το κόστος εξαρτάται από το περιεχόμενο, τις γλώσσες και τις λειτουργίες. Πριν δώσουμε προσφορά συζητάμε τις ανάγκες, τα έξοδα φιλοξενίας και την υποστήριξη μετά τη δημοσίευση." : "The price depends on content, languages and features. Before providing a quote, we discuss your needs, hosting costs and support after launch."}</p>
+        <h2 className="text-3xl font-bold">{isEl ? "Ιστοσελίδες για τις πραγματικές ανάγκες μιας επιχείρησης στην Κέρκυρα" : "Websites built around real business needs in Corfu"}</h2>
+        <div className="mt-6 space-y-5 text-slate-700 leading-relaxed">
+          <p>{isEl ? "Μια τοπική επιχείρηση χρειάζεται συνήθως ξεκάθαρες σελίδες υπηρεσιών, ώρες ή περιοχές εξυπηρέτησης, χρήσιμες φωτογραφίες και άμεσο τρόπο επικοινωνίας. Για ξενοδοχεία και βίλες, οργανώνουμε τις πληροφορίες διαμονής και εξετάζουμε πώς θα λειτουργούν τα αιτήματα ή οι απευθείας κρατήσεις. Για εκδρομές και μεταφορές, μπορεί να χρειάζονται επιλογή πακέτου, στοιχεία παραλαβής ή σύνδεση με πλατφόρμα κρατήσεων." : "A local business usually needs clear service pages, opening hours or service areas, useful photos, and an easy way to make contact. For hotels and villas, we organise accommodation information and plan how enquiries or direct bookings should work. For trips and transfers, visitors may need package selection, pickup details, or a connection to a booking platform."}</p>
+          <p>{isEl ? "Δεν χρειάζεται κάθε επιχείρηση τις ίδιες λειτουργίες. Συμφωνούμε ποιες γλώσσες χρειάζονται, ποιο περιεχόμενο πρέπει να ετοιμαστεί, αν θα αλλάζετε μόνοι σας τιμές ή φωτογραφίες και ποια εξωτερικά συστήματα πρέπει να συνδεθούν. Έτσι η αρχική έκδοση καλύπτει συγκεκριμένες ανάγκες και μπορεί να εξελιχθεί αργότερα." : "Different businesses need different features. We agree which languages are required, what content needs preparing, whether you will update prices or photos yourself, and which outside systems need to connect. That gives the first release a clear scope and leaves room to add features later."}</p>
+          <p>{isEl ? "Το κόστος και ο χρόνος κατασκευής εξαρτώνται από τον αριθμό σελίδων και γλωσσών, το διαθέσιμο υλικό και τις λειτουργίες ή διασυνδέσεις. Πριν δώσουμε πρόταση, ξεκαθαρίζουμε τι περιλαμβάνεται, τη φιλοξενία και την υποστήριξη μετά τη δημοσίευση." : "Cost and timing depend on the number of pages and languages, the content available, and any features or integrations. Before quoting, we clarify the scope, hosting, and support after launch."}</p>
         </div>
-        <p className="mt-6 text-slate-700">{isEl ? "Για να ξεκινήσουμε, βοηθά να έχετε μια περιγραφή της επιχείρησης, των υπηρεσιών σας και του υλικού που διαθέτετε, όπως φωτογραφίες και λογότυπο. Θα συζητήσουμε μαζί τι άλλο χρειάζεται." : "To get started, bring a description of your business, your services and any available photos or logo. We will discuss what else is needed."}</p>
+        <p className="mt-6 text-slate-700">{isEl ? "Για την πρώτη συζήτηση αρκούν μια σύντομη περιγραφή της επιχείρησης, οι βασικές υπηρεσίες σας και ένας στόχος — για παράδειγμα περισσότερα αιτήματα, απευθείας κρατήσεις ή καλύτερη παρουσίαση των εκδρομών σας. Αν έχετε ήδη ιστοσελίδα, κείμενα, φωτογραφίες ή λογότυπο, μπορούμε να ξεκινήσουμε από αυτά." : "For the first conversation, bring a short description of your business, your main services, and one goal—such as more enquiries, direct bookings, or a clearer presentation of your trips. If you already have a website, copy, photos, or a logo, we can start with those."}</p>
         <Link className="inline-block mt-6 font-semibold text-blue-700 hover:underline" href={`/${lang}/guides/website-cost-corfu`}>{isEl ? "Διαβάστε τον οδηγό για το κόστος ιστοσελίδας στην Κέρκυρα →" : "Read our guide to website costs in Corfu →"}</Link>
       </section>
 
       <section className="bg-slate-900 text-white py-16 sm:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8">
-            <div><p className="text-sm font-bold uppercase tracking-wider text-blue-300">{isEl ? "Επιλεγμένα έργα" : "Selected work"}</p><h2 className="mt-2 text-3xl sm:text-4xl font-bold">{isEl ? "Ψηφιακά έργα για επιχειρήσεις στην Κέρκυρα" : "Digital projects for Corfu businesses"}</h2></div>
+            <div><p className="text-sm font-bold uppercase tracking-wider text-blue-300">{isEl ? "Επιλεγμένα έργα" : "Selected work"}</p><h2 className="mt-2 text-3xl sm:text-4xl font-bold">{isEl ? "Πραγματικά έργα για ξενοδοχεία, δραστηριότητες και μεταφορές" : "Real websites and booking systems for Corfu businesses"}</h2></div>
             <Link href={`/${lang}/case-studies`} className="inline-flex items-center gap-2 text-blue-300 hover:text-white font-semibold">{isEl ? "Όλα τα έργα" : "All case studies"}<ArrowRight className="w-4 h-4" /></Link>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

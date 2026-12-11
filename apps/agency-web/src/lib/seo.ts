@@ -157,12 +157,12 @@ export const SEO_DATA: Record<string, PageSeoConfig> = {
   websiteDevelopment: {
     el: {
       title: "Κατασκευή Ιστοσελίδων στην Κέρκυρα | Corfu Digital",
-      description: "Κατασκευάζουμε επαγγελματικές ιστοσελίδες στην Κέρκυρα για ξενοδοχεία, βίλες, τουριστικές επιχειρήσεις και τοπικές εταιρείες. Δείτε έργα και τη διαδικασία συνεργασίας.",
+      description: "Κατασκευή ιστοσελίδων στην Κέρκυρα για επιχειρήσεις, ξενοδοχεία, εκδρομές και μεταφορές. Δείτε πραγματικά έργα, λειτουργίες κρατήσεων και τη διαδικασία συνεργασίας.",
       keywords: ["κατασκευη ιστοσελιδων κερκυρα", "κατασκευή ιστοσελίδων στην Κέρκυρα", "σχεδιασμός ιστοσελίδων κέρκυρα", "web design κερκυρα"]
     },
     en: {
-      title: "Website Design & Development in Corfu | Corfu Digital",
-      description: "We build professional websites in Corfu for hotels, villas, tourism businesses, and local companies. Explore our work and how we collaborate.",
+      title: "Web Development in Corfu | Websites & Booking Systems | Corfu Digital",
+      description: "Web development in Corfu for local businesses, hotels, boat trips, and transfers. Explore real projects, booking features, and how we plan and build each site.",
       keywords: ["website development corfu", "web design corfu", "website designer corfu greece"]
     }
   }
