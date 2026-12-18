@@ -55,9 +55,16 @@ export default async function RootLayout({
     },
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Corfu",
+      "streetAddress": "Epar.Od. Achiliou-Agiou Dimitriou",
+      "addressLocality": "Gastouri",
+      "postalCode": "49084",
       "addressRegion": "Ionian Islands",
       "addressCountry": "GR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 39.5607621,
+      "longitude": 19.8979672
     },
     "areaServed": [
       "Corfu",
