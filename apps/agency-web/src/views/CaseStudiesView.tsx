@@ -15,7 +15,7 @@ export function CaseStudiesView() {
     {
       title: "Marcopolo Hotel",
       category: isEl ? "Boutique Ξενοδοχείο" : "Boutique Hotel Web",
-      location: isEl ? "Παλιά Πόλη Κέρκυρας" : "Corfu Town, Greece",
+      location: isEl ? "Γουβιά Κέρκυρας" : "Gouvia, Corfu",
       description: isEl 
         ? "Σύγχρονη, υψηλής απόδοσης web εμπειρία για το Marcopolo Hotel στην Κέρκυρα. Βελτιστοποιημένη για εντυπωσιακή οπτική παρουσίαση, ταχύτατη πλοήγηση από κινητά και απευθείας κρατήσεις δωματίων."
         : "Modern, high-performance responsive web experience for Marcopolo Hotel in Corfu. Optimized for visual storytelling, fast mobile discovery, and direct guest reservations.",
@@ -77,7 +77,7 @@ export function CaseStudiesView() {
           <p className="text-slate-600 text-lg sm:text-xl mt-6 max-w-2xl mx-auto leading-relaxed">
             {isEl
               ? "Δείτε ιστοσελίδες και συστήματα για ξενοδοχεία, βίλες, σκάφη και μεταφορές στην Κέρκυρα."
-              : "See how we empower boutique hotels, luxury villa hosts, boat charter fleets, and transfer operators across Corfu with high-speed web tech and zero-commission booking engines."}
+              : "Explore websites and booking systems we built for hotels, villa owners, boat trips and transfers in Corfu."}
           </p>
         </div>
       </section>
@@ -95,7 +95,9 @@ export function CaseStudiesView() {
           <a href="https://ion-boats.com" className="inline-block mt-4 font-semibold text-blue-700 hover:underline">{isEl ? "Δείτε την ιστοσελίδα ion-boats →" : "Visit ion-boats →"}</a>
         </section>
 
-        {/* Bottom CTA */}
+        <Link className="mt-8 inline-block font-semibold text-blue-700 hover:underline" href={isEl ? "/el/κατασκευή-ιστοσελίδων-κέρκυρα" : "/en/website-development-corfu"}>
+          {isEl ? "Πώς σχεδιάζουμε και κατασκευάζουμε ιστοσελίδες στην Κέρκυρα →" : "Explore our web development services in Corfu →"}
+        </Link>
         <div className="mt-20 bg-slate-900 rounded-3xl p-8 sm:p-12 text-white text-center flex flex-col items-center">
           <Sparkles className="w-10 h-10 text-blue-400 mb-4" />
           <h2 className="text-3xl font-extrabold tracking-tight">

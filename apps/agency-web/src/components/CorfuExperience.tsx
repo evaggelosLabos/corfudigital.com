@@ -288,25 +288,25 @@ export function CorfuExperience({ lang, isEl }: { lang: string; isEl: boolean })
     : ["Corfu", "Paxos", "Lefkada", "Kefalonia", "Zakynthos", "Epirus", "Athens", "All Greece"];
   const caseStudies = isEl
     ? [
-        ["Marcopolo Hotel", "Φιλοξενία · Παλιά Πόλη Κέρκυρας", "Ιστοσελίδα ξενοδοχείου με έμφαση στην οπτική παρουσίαση και στις απευθείας κρατήσεις.", "https://marcopolocorfu.com"],
+        ["Marcopolo Hotel", "Φιλοξενία · Γουβιά Κέρκυρας", "Ιστοσελίδα ξενοδοχείου με έμφαση στην οπτική παρουσίαση και στις απευθείας κρατήσεις.", "https://marcopolocorfu.com"],
         ["AEOLINA Luxury Villas", "Βίλες · Κέρκυρα", "Παρουσίαση βιλών και μηχανή κρατήσεων με συγχρονισμό διαθεσιμότητας.", "https://aeolinavillas.com"],
         ["ion-boats", "Σκάφη · Κέρκυρα & Παξοί", "Εκδρομές, επιλογή πακέτων και online κρατήσεις για θαλάσσιες εμπειρίες.", "https://ion-boats.com"],
         ["Corfu Transfers", "Μεταφορές · Κέρκυρα", "Σύστημα κρατήσεων με προγραμματισμό παραλαβών και τιμολόγηση διαδρομών.", "https://corfutransfersapp.com"],
       ]
     : [
-        ["Marcopolo Hotel", "Hospitality · Corfu Old Town", "A hotel website focused on visual storytelling and direct reservations.", "https://marcopolocorfu.com"],
+        ["Marcopolo Hotel", "Hospitality · Gouvia, Corfu", "A hotel website focused on visual storytelling and direct reservations.", "https://marcopolocorfu.com"],
         ["AEOLINA Luxury Villas", "Villas · Corfu", "A villa website and booking engine with availability synchronisation.", "https://aeolinavillas.com"],
         ["ion-boats", "Boats · Corfu & Paxos", "Trip discovery, package selection and online booking for sea experiences.", "https://ion-boats.com"],
         ["Corfu Transfers", "Transfers · Corfu", "A booking system with pickup scheduling and route pricing.", "https://corfutransfersapp.com"],
       ];
   const websiteShowcase = isEl
     ? [
-        ["Marcopolo Hotel", "Φιλοξενία · Κέρκυρα", "Παρουσίαση boutique ξενοδοχείου στην Παλιά Πόλη με άμεση πρόσβαση στις πληροφορίες διαμονής.", "marcopolocorfu.com"],
+        ["Marcopolo Hotel", "Φιλοξενία · Κέρκυρα", "Παρουσίαση boutique ξενοδοχείου στα Γουβιά με άμεση πρόσβαση στις πληροφορίες διαμονής.", "marcopolocorfu.com"],
         ["AEOLINA Luxury Villas", "Βίλες · Κέρκυρα", "Ανάδειξη βιλών και της εμπειρίας διαμονής, με δυνατότητα απευθείας κράτησης.", "aeolinavillas.com"],
         ["SeaMemories360", "Θαλάσσιες εμπειρίες · Κέρκυρα", "Snorkeling, υποβρύχιο βίντεο και sea scooter σε μία ενιαία εμπειρία online.", "seamemories360.com"],
       ]
     : [
-        ["Marcopolo Hotel", "Hospitality · Corfu", "A boutique hotel website in the Old Town, with clear access to stay information.", "marcopolocorfu.com"],
+        ["Marcopolo Hotel", "Hospitality · Corfu", "A boutique hotel website in Gouvia, with clear access to stay information.", "marcopolocorfu.com"],
         ["AEOLINA Luxury Villas", "Villas · Corfu", "A showcase for the villas and the stay experience, with direct booking options.", "aeolinavillas.com"],
         ["SeaMemories360", "Sea experiences · Corfu", "Snorkelling, underwater video and sea scooter hire in one online experience.", "seamemories360.com"],
       ];
@@ -466,11 +466,15 @@ export function CorfuExperience({ lang, isEl }: { lang: string; isEl: boolean })
           <div className="cd-kicker"><span className="cd-kicker-dot" />{isEl ? "ΙΣΤΟΣΕΛΙΔΕΣ ΣΕ ΛΕΙΤΟΥΡΓΙΑ" : "WEBSITES IN THE WILD"}<span className="cd-kicker-meta">SELECTED WEBSITE WORK</span></div>
           <div className="cd-section-heading cd-heading-split">
             <h2 id="cd-websites-title">{isEl ? <>ΙΣΤΟΣΕΛΙΔΕΣ ΠΟΥ<br /><em>ΑΝΑΔΕΙΚΝΥΟΥΝ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ.</em></> : <>WEBSITES THAT<br /><em>BRING THE BUSINESS TO LIFE.</em></>}</h2>
-            <p>{isEl ? "Κάθε ιστοσελίδα ξεκινά από την ταυτότητα της επιχείρησης και βοηθά τον επισκέπτη να ανακαλύψει τι την κάνει ξεχωριστή." : "Each website starts with the business identity and helps visitors discover what makes it distinctive."}</p>
+            <p>{isEl ? "Δείτε πώς παρουσιάζουμε δωμάτια, βίλες και θαλάσσιες εκδρομές για να διευκολύνουμε την κράτηση." : "See how guests can choose a room in Gouvia, check villa availability or plan a day on the water."}{" "}
+              <a className="cd-inline-link" href={isEl ? "/el/κατασκευή-ιστοσελίδων-κέρκυρα" : "/en/website-development-corfu"}>
+                {isEl ? "Κατασκευή ιστοσελίδων στην Κέρκυρα" : "Web development in Corfu"} <ArrowRight size={16} />
+              </a>
+            </p>
           </div>
           <div className="cd-website-grid">
             {websiteShowcase.map(([name, category, description, domain], index) => <a className="cd-website-card" href={"https://" + domain} target="_blank" rel="noreferrer" key={name}>
-              <div className={"cd-website-screen cd-website-screen-" + index} aria-hidden="true"><div className="cd-website-browser"><i /><i /><i /><span>{domain}</span></div><div className="cd-website-screen-content"><small>{index === 0 ? "CORFU OLD TOWN" : index === 1 ? "IONIAN ISLANDS" : "DISCOVER THE SEA"}</small><strong>{name}</strong><i /><span>{isEl ? "ΑΝΑΚΑΛΥΨΤΕ ΠΕΡΙΣΣΟΤΕΡΑ" : "DISCOVER MORE"}　↗</span></div></div>
+              <div className={"cd-website-screen cd-website-screen-" + index} aria-hidden="true"><div className="cd-website-browser"><i /><i /><i /><span>{domain}</span></div><div className="cd-website-screen-content"><small>{index === 0 ? "GOUVIA, CORFU" : index === 1 ? "IONIAN ISLANDS" : "DISCOVER THE SEA"}</small><strong>{name}</strong><i /><span>{isEl ? "ΑΝΑΚΑΛΥΨΤΕ ΠΕΡΙΣΣΟΤΕΡΑ" : "DISCOVER MORE"}　↗</span></div></div>
               <span className="cd-website-category">{category}</span><h3>{name}</h3><p>{description}</p><span className="cd-website-link">{isEl ? "ΑΝΟΙΞΤΕ ΤΗΝ ΙΣΤΟΣΕΛΙΔΑ" : "OPEN WEBSITE"} <ArrowUpRight size={15} /></span>
             </a>)}
           </div>

@@ -161,8 +161,8 @@ export const SEO_DATA: Record<string, PageSeoConfig> = {
       keywords: ["κατασκευη ιστοσελιδων κερκυρα", "κατασκευή ιστοσελίδων στην Κέρκυρα", "σχεδιασμός ιστοσελίδων κέρκυρα", "web design κερκυρα"]
     },
     en: {
-      title: "Web Development in Corfu | Websites & Booking Systems | Corfu Digital",
-      description: "Web development in Corfu for local businesses, hotels, boat trips, and transfers. Explore real projects, booking features, and how we plan and build each site.",
+      title: "Web Development in Corfu | Corfu Digital",
+      description: "Based in Gastouri, Corfu Digital builds websites and booking systems in Greek and English. See our work for Marcopolo Hotel and ion-boats and request a quote.",
       keywords: ["website development corfu", "web design corfu", "website designer corfu greece"]
     }
   }
