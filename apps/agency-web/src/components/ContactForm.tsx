@@ -1,5 +1,6 @@
 "use client";
 
+import { recordEnquiry } from "./agencyAnalytics";
 import { useEffect, useState, type FormEvent } from "react";
 
 type Challenge = { a: number; b: number; token: string };
@@ -62,6 +63,7 @@ export function ContactForm({ isEl }: { isEl: boolean }) {
         body: JSON.stringify({ ...fields, token: challenge.token }),
       });
       if (response.ok) {
+        if (response.status === 201) recordEnquiry();
         form.reset();
         setStatus("ok");
         await refreshChallenge();
